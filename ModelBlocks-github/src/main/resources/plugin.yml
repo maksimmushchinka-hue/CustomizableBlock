@@ -1,0 +1,22 @@
+name: ModelBlocks
+version: '${project.version}'
+main: dev.modelblocks.ModelBlocksPlugin
+api-version: '1.21.11'
+description: Блоки с кастомными моделями (Java Block/Item JSON) через ресурспак
+commands:
+  giveblock:
+    description: Выдать блок с кастомной моделью
+    usage: /giveblock <модель> <блок> [игрок] [количество]
+    permission: modelblocks.give
+  modelblocks:
+    description: Управление плагином ModelBlocks
+    usage: /modelblocks <reload|list|pack>
+    aliases: [mb]
+    permission: modelblocks.admin
+permissions:
+  modelblocks.give:
+    description: Использовать /giveblock
+    default: op
+  modelblocks.admin:
+    description: Использовать /modelblocks
+    default: op

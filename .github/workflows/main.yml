@@ -16,10 +16,20 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Show repository files
+        run: find . -maxdepth 3 -not -path './.git*' | sort
+
       - name: Build with Maven
-        run: mvn -B clean package
+        run: |
+          POM=$(find . -name pom.xml -not -path './.git/*' | head -n 1)
+          if [ -z "$POM" ]; then
+            echo "pom.xml not found in repository"
+            exit 1
+          fi
+          echo "Using $POM"
+          mvn -B -f "$POM" clean package
 
       - uses: actions/upload-artifact@v4
         with:
           name: ModelBlocks-jar
-          path: target/ModelBlocks-*.jar
+          path: '**/target/ModelBlocks-*.jar'
